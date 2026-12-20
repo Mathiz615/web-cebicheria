@@ -4,6 +4,8 @@ Página web para una cebichería de barrio, pensada para que los clientes vean l
 
 **Ver la página:** https://mathiz615.github.io/web-cebicheria/
 
+![Captura de la página](captura.png)
+
 ## Qué tiene
 
 - Carta con los platos
