@@ -1469,7 +1469,7 @@ function cambiar(p,delta){
  else cesta.delete(p)
  const total=[...cesta.values()].reduce((a,v)=>a+v,0)
  $('#n').textContent=total
- $('#bolsa').setAttribute('aria-label','Mi pedido, '+total+' productos')
+ $('#bolsa').setAttribute('aria-label','Mi pedido, '+total+(total==1?' producto':' productos'))
  verPedido()
 }
 function verPedido(){
@@ -1503,7 +1503,7 @@ function sync(data){
  platos.splice(0,platos.length,...next)
  for(const p of cesta.keys())if(!next.includes(p)||p.off||!p.precio)cesta.delete(p)
  $('#n').textContent=[...cesta.values()].reduce((a,b)=>a+b,0)
- $('#bolsa').setAttribute('aria-label','Mi pedido, '+$('#n').textContent+' productos')
+ $('#bolsa').setAttribute('aria-label','Mi pedido, '+$('#n').textContent+($('#n').textContent==='1'?' producto':' productos'))
  seleccion.forEach((p,i)=>seleccion[i]=next.find(x=>x.foto===p.foto)||p)
  cards();render()
  if($('#simular'))verPedido()
